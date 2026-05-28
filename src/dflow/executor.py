@@ -69,7 +69,7 @@ def run_script(image, cmd, docker=None, singularity=None, podman=None,
         if envs is not None:
             args += " " + " ".join(["--env %s=%s" % (k, shlex.quote(v))
                                     for k, v in envs.items()])
-        return "if [ -f %s ]; then rm -f image.sif && ln -s %s image.sif; "\
+        return "if [ -e %s ]; then rm -f image.sif && ln -s %s image.sif; "\
             "else %s pull image.sif %s; fi && mkdir -p tmp && "\
             "%s exec -B$(pwd)/tmp:/tmp -B$(pwd)/script:/script %s image.sif "\
             "%s /script && rm image.sif" % (
